@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard : PALP</title>
+    <link rel="shortcut icon" href="img/1.png">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp" rel="stylesheet">
+    <link rel="stylesheet" href="css/style2.css">
+</head>
+<body>
+    <header>
+        <div class="logo" title="PALP">
+            <img src="img/1.png" alt="logo">
+            <h2>P<span class="danger">AL</span>P</h2>
+        </div>
+        <div class="navbar">
+            <a href="dashboard.html" class="active">
+                <span class="material-icons-sharp">home</span>
+                <h3>Home</h3>
+            </a>
+            <a href="index.html">
+                <span class="material-icons-sharp" onclick="">logout</span>
+                <h3>Logout</h3>
+            </a>
+        </div>
+        <div id="profile-btn">
+            <span class="material-icons-sharp">person</span>
+        </div>
+        <div class="theme-toggler">
+            <span class="material-icons-sharp active">light_mode</span>
+            <span class="material-icons-sharp">dark_mode</span>
+        </div>
+        
+    </header>
+    <div class="container">
+        <aside>
+            <div class="profile">
+                <div class="top">
+                    <div class="profile-photo">
+                        <img src="img/testimonial-3.jpg" alt="">
+                    </div>
+                    <div class="info">
+                        <p>Hey, <b>Alex</b> </p>
+                        <small class="text-muted">12102030</small>
+                    </div>
+                </div>
+                <div class="about">
+                    <h5>Course</h5>
+                    <p>BTech. Computer Science & Engineering</p>
+                    <h5>DOB</h5>
+                    <p>29-Feb-2020</p>
+                    <h5>Contact</h5>
+                    <p>1234567890</p>
+                    <h5>Email</h5>
+                    <p>unknown@gmail.com</p>
+                    <h5>Address</h5>
+                    <p>Ghost town Road, New York, America</p>
+                </div>
+            </div>
+        </aside>
+
+        <main>
+            <h1>Courses</h1>
+            <div class="courses" id="courseList">
+                <!-- Courses will be dynamically loaded here -->
+                <div class="course-item">
+                    <span class="material-icons-sharp">book</span>
+                    <h3>Engineering Graphics</h3>
+                    <p class="course-description" style="max-width:250px;">Learn the fundamentals of engineering graphics, including drafting techniques and CAD tools.</p>
+                </div>
+                <div class="course-item">
+                    <span class="material-icons-sharp">book</span>
+                    <h3>Mathematical Engineering</h3>
+                    <p class="course-description">No description available.</p>
+                </div>
+            </div>
+            <br><br><br>
+        
+            <div class="creator">
+                <div class="inptitle">
+                    <h2>Create Course</h2>
+                </div>
+                <form id="createCourseForm" action="php/create_course.php" method="POST">
+                    <input id="title" type="text" placeholder="Title" name="title" class="inptitle" required>
+                    <textarea id="description" class="desc" name="description" id="description" cols="30" rows="5" placeholder="Add description" required></textarea>
+                    <div id="message" class="text-center mb-3"></div>
+                    <button type="submit">Create</button>
+                </form>
+            </div>
+        </main>
+
+        <div class="right">
+            <div class="announcements">
+                <h2>Recommended Topics</h2>
+                <div class="updates">
+                    <div class="message">
+                        <p> <b>Data Mining</b><br>Gathering raw data from various sources (e.g., databases, APIs, sensors).</p>
+                    </div>
+                    <div class="message">
+                        <p> <b>Digital-Marketing</b> <br>Digital marketing refers to the use of digital channels, platforms, and technologies to promote products, services, or brands to a target audience.</p>
+                        <small class="text-muted">10 Minutes Ago</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- <script src="js/timeTable.js"></script> -->
+    <script src="js/app.js"></script>
+        <!-- JavaScript Libraries -->
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Custom Scripts -->
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

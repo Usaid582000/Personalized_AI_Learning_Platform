@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Details -
+        <?php echo $data['title']; ?>
+    </title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            background: url(../img/grid3.png);
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .course-details-container {
+            display: flex;
+            flex-direction: row;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .left-panel {
+            width: 30%;
+            padding: 10px;
+            background: #fafafa;
+            border-right: 2px solid #ddd;
+            border-radius: 8px 0 0 8px;
+        }
+
+        .left-panel ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .left-panel li {
+            padding: 10px;
+            cursor: pointer;
+            border-bottom: 1px solid #ddd;
+            transition: background 0.3s;
+        }
+
+        .left-panel li:hover,
+        .left-panel li.active {
+            background-color: #007bff;
+            color: #fff;
+        }
+
+        .main-panel {
+            width: 70%;
+            padding: 20px;
+            background: #fff;
+            border-radius: 0 8px 8px 0;
+        }
+
+        #moduleContent {
+            padding: 20px;
+            line-height: 1.6;
+        }
+/* Chatbot Styles */
+.chatbot {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 1000;
+}
+
+.chatbot-container {
+    display: flex; /* Align items horizontally */
+    align-items: center; /* Vertically center items */
+    gap: 10px; /* Add spacing between input and button */
+}
+
+.bot {
+    flex: 1; /* Allow input field to take up available space */
+    height: 50px;
+    padding: 5px;
+    border: 3px solid #000;
+    border-radius: 15px;
+    background: transparent;
+    backdrop-filter: blur(20px);
+    font-size: 1rem;
+    color: #000;
+}
+
+.bot::placeholder {
+    color: #aaa;
+}
+
+.botbtn {
+    scale: 1.5;
+    transition: 0.3s;
+    background-color: transparent;
+    border: 1px solid #000;
+    border-radius: 50%;
+    padding: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.botbtn:hover {
+    scale: 1.7;
+    background-color: #8bffce;
+}
+
+/* Modal Styles */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 1001;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+}
+
+.modal-content {
+    background-color: rgba(255,255,255, 0.6);
+    border: 2px solid #000;
+    backdrop-filter: blur(20px);
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 10px;
+    width: 80%;
+    max-width: 500px;
+    position: relative;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.close {
+    position: absolute;
+    right: 10px;
+    top: 5px;
+    color: #aaa;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: black;
+}
+
+        @media (max-width: 768px) {
+            .course-details-container {
+                flex-direction: column;
+            }
+
+            .left-panel,
+            .main-panel {
+                width: 100%;
+                border-radius: 8px;
+                border-right: none;
+                border-bottom: 2px solid #ddd;
+            }
+
+            .main-panel {
+                border-bottom: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <h1>
+            <?php echo $data['title']; ?>
+        </h1>
+        <p>
+            <?php echo nl2br($data['description']); ?>
+        </p>
+
+        <div class="course-details-container" data-course-id="<?php echo $data['course_id']; ?>">
+            <!-- Left Panel: Modules as Tabs -->
+            <div class="left-panel">
+                <ul id="moduleTabs">
+                    <?php foreach ($data['modules'] as $index => $module): ?>
+                    <li data-index="<?php echo $index; ?>"><strong>
+                            <?php echo nl2br($module); ?>
+                        </strong></li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+
+            <!-- Main Panel: AI-Generated Content -->
+            <div class="main-panel">
+                <div id="moduleContent">
+                    <!-- Initial content will be loaded dynamically -->
+                </div>
+            </div>
+        </div>
+        <div class="chatbot">
+            <form id="chatbotForm" action="" method="post">
+                <div class="chatbot-container">
+                    <input type="text" class="bot" name="bot" id="bot" placeholder="Ask a question...">
+                    <button type="submit" name="botbutton" id="botbutton" class="botbtn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+        <!-- Modal Structure -->
+        <div id="modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Chatbot Response</h2>
+                <p  id="modalText"></p>
+            </div>
+        </div>
+
+    </main>
+    <!-- Footer Start -->
+    <div class="container-fluid bg-dark text-light footer pt-5 mt-5 wow fadeIn" data-wow-delay="0.1s">
+
+        <div class="container">
+            <div class="copyright">
+                <div class="row">
+                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                        &copy; <a class="border-bottom" href="index.html">PALP</a>, All Right Reserved.
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+    <!-- External JavaScript File -->
+    <script src="../js/course_detail.js"></script>
+</body>
+
+</html>
